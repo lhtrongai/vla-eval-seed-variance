@@ -1,11 +1,13 @@
-"""Numbers for the final report and slides that final_analysis.py does not print (CPU only, standard library only).
+"""Numbers for the paper that final_analysis.py does not print (CPU only, standard library only).
 1. Success rate per cell with a Wilson 95% interval.
 2. Every paired comparison: flips, Wilson interval of the flip rate, direction counts, McNemar exact p.
 3. The identity flips(A vs B) = flips(A vs C) + flips(C vs B) - 2 x (episodes flipped in both steps).
 4. Spatial by task group (bowl in or on furniture: tasks 4, 7, 9; the other seven): flips per pair and the
    furniture term flips(A vs B) - flips(A vs C) with a paired bootstrap (20,000 draws), for SmolVLA and OpenVLA-7B.
 5. Seed standard deviation of one 500-episode score, sqrt(f / 2n), and the minimum gap between two models,
-   (z_0.975 + z_0.80) * sqrt((fA + fB) / 2n), from the measured reseed flip rates."""
+   (z_0.975 + z_0.80) * sqrt((fA + fB) / 2n), from the measured reseed flip rates.
+6. Goal furniture-only flips (C vs B) on tasks 0-3, the only Goal tasks where the noise streams of C and B are
+   identical, next to the same-seed floor on those tasks."""
 import json, math, os, random
 from statistics import NormalDist
 
@@ -119,3 +121,10 @@ for suite, (a, b) in reseed.items():
     up, down, n = pair(a, b); f = (up + down) / n
     print(f"  {suite}: f = {f:.3f}; seed SD {100*math.sqrt(f/(2*N)):.2f}; minimum gap vs a model with the same f "
           f"{100*z*math.sqrt(2*f/(2*N)):.2f}; vs OpenVLA-7B (f = {f_ov[suite]:.2f}) {100*z*math.sqrt((f+f_ov[suite])/(2*N)):.2f}")
+
+print("\n== 6. Goal C vs B on tasks 0-3 (noise streams of C and B identical there; from task 4 on they diverge)")
+ks = [k for k in sorted(O["Goal A (seed 1000)"]) if k[0] < 4]
+up, down, n = pair("Goal C (noise 1001, furniture 1000)", "Goal B (seed 1001)", ks)
+lo, hi = wilson(up + down, n)
+fl = sum(O["Goal A (seed 1000)"][k] != O["Goal A (seed 1000, same-seed rerun)"][k] for k in ks)
+print(f"  furniture only: {up+down}/{n} = {100*(up+down)/n:.1f}% [{lo:.1f}, {hi:.1f}] ({up} / {down}), p = {mcnemar(up, down):.3f}; same-seed floor on these tasks {fl}/{n}")

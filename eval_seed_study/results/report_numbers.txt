@@ -40,3 +40,6 @@
   Spatial: f = 0.298; seed SD 1.73; minimum gap vs a model with the same f 6.84; vs OpenVLA-7B (f = 0.20) 6.25
   Goal: f = 0.230; seed SD 1.52; minimum gap vs a model with the same f 6.01; vs OpenVLA-7B (f = 0.20) 5.81
   Object: f = 0.210; seed SD 1.45; minimum gap vs a model with the same f 5.74; vs OpenVLA-7B (f = 0.00) 4.06
+
+== 6. Goal C vs B on tasks 0-3 (noise streams of C and B identical there; from task 4 on they diverge)
+  furniture only: 29/200 = 14.5% [10.3, 20.0] (11 / 18), p = 0.265; same-seed floor on these tasks 4/200

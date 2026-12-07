@@ -27,6 +27,8 @@ Flips are paired episodes (same task and initial state) whose outcome changes be
 
 The first Spatial B run (348 / 500) differs from the rerun in 9 of 500 episodes, below the same-seed floor; with it, A vs B reads 146 and C vs B 86.
 
+On Goal, the noise streams of C and B are identical only in tasks 0-3; an early-finishing batch (task 4 of C, task 7 of B) shifts the generator for the later tasks. So Goal C vs B changes only the furniture in tasks 0-3, where it flips 29 / 200 episodes (14.5%; same-seed floor on those tasks 4 / 200); the 72 / 500 over all tasks also contains policy noise from task 4 on. The furniture term does not need this alignment.
+
 Furniture term = flips(A vs B) minus flips(A vs C), paired bootstrap over episodes (20,000 draws):
 
 | Suite | Furniture term (points) | 95% CI | One-sided 95% upper bound |
@@ -50,8 +52,8 @@ At every reset LIBERO re-samples the placement of fixed furniture (wooden cabine
 - `scripts/run_lerobot_libero_hashed.py`: runs `lerobot-eval` unchanged and logs every reset with the initial-state hash and a hash of each camera's first frame.
 - `scripts/compare_reruns.py`: pairs two runs by task and initial state; success rates, flips, hash checks.
 - `scripts/run_reference_cell.sh`, `scripts/fixture_pin_test.py`: the first Spatial reference pair and the furniture-pinning check.
-- `eval_seed_study/scripts/`: the runner chain for all cells, `cell_stats.py` (paired statistics per pair of cells) `final_analysis.py` (furniture term with bootstrap intervals, and the overlap of noise-only and furniture-only flips) and `report_numbers.py` (the further numbers of the final report: Wilson intervals per cell and per pair, McNemar tests, the flip identity, the task-group split, seed standard deviations, minimum gaps).
-- `eval_seed_study/results/`: per-cell evaluation output and reset logs; `final_analysis.txt` holds the numbers above and `report_numbers.txt` the further report numbers. `smolvla_spatial_seed1001_free_logged/` is the Spatial rerun of B (run script `eval_seed_study/scripts/run_spatial_seed1001_free_logged.sh`, runner `run_lerobot_libero_logged.py` in [libero-vla-eval](https://github.com/lhtrongai/libero-vla-eval)); its `compare_vs_pinned.txt` checks the noise stream and furniture against cell C.
+- `eval_seed_study/scripts/`: the runner chain for all cells, `cell_stats.py` (paired statistics per pair of cells) `final_analysis.py` (furniture term with bootstrap intervals, and the overlap of noise-only and furniture-only flips) and `report_numbers.py` (the further numbers of the paper: Wilson intervals per cell and per pair, McNemar tests, the flip identity, the task-group split, seed standard deviations, minimum gaps, and the Goal furniture-only flips on the tasks where the noise streams of C and B align).
+- `eval_seed_study/results/`: per-cell evaluation output and reset logs; `final_analysis.txt` holds the numbers above and `report_numbers.txt` the further numbers. `smolvla_spatial_seed1001_free_logged/` is the Spatial rerun of B (run script `eval_seed_study/scripts/run_spatial_seed1001_free_logged.sh`, runner `run_lerobot_libero_logged.py` in [libero-vla-eval](https://github.com/lhtrongai/libero-vla-eval)); its `compare_vs_pinned.txt` checks the noise stream and furniture against cell C.
 - `results/`: the first Spatial reference pair and the furniture-pinning test. `results/reference_spatial/compare.txt` ends with the verdict of the pipeline check set before the study, STOP: the seed-1000 run lands 8 points below the 78.8% published for this checkpoint on Spatial with one executed action (SMILE, arXiv 2608.29432) (70.8%), and the first frames differ in all 500 pairs, which is what moving the furniture does. That is why this study reports only differences inside one pipeline, not success levels.
 - Result file names: `a1_500` means one executed action per prediction and 500 episodes; `free` means the furniture follows the evaluation seed, `pinned` means it is held at the placement of seed 1000. Paths inside the logged output (for example the video paths in `eval_info*.json`) are those of the machine the runs used.
 
@@ -66,7 +68,7 @@ Both scripts read only the committed files in `eval_seed_study/results/`. `cell_
 
 ## Numbers from outside this repository
 
-A few numbers in the report come from runs of the first author's related evaluation work in the same pinned pipeline, whose files are not in this repository:
+Two numbers come from runs in the same pinned pipeline whose files are not in this repository:
 
 - Same-seed reruns (the compute floor): seed 1000 run twice on LIBERO-Spatial flips 15 of 500 episodes (70.8% and 71.0%), and on LIBERO-Object 0 of 500. The LIBERO-Goal floor (17 of 500) is in this repository.
 
