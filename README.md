@@ -66,11 +66,9 @@ python eval_seed_study/scripts/report_numbers.py   # prints eval_seed_study/resu
 
 Both scripts read only the committed files in `eval_seed_study/results/`. `cell_stats.py` and `compare_reruns.py` were run on the GPU machine right after each cell and expect that machine's layout (each run directory next to its `<run>_resets.jsonl` and `<run>.log`).
 
-## Numbers from outside this repository
+## Same-seed reruns (compute floor)
 
-Two numbers come from runs in the same pinned pipeline whose files are not in this repository:
-
-- Same-seed reruns (the compute floor): seed 1000 run twice on LIBERO-Spatial flips 15 of 500 episodes (70.8% and 71.0%), and on LIBERO-Object 0 of 500. The LIBERO-Goal floor (17 of 500) is in this repository.
+`smolvla_spatial_seed1000_rerun/`, `smolvla_object_seed1000_rerun/` and `smolvla_goal_seed1000_rerun/` hold seed 1000 run a second time with identical arguments: 15 / 500 flips on Spatial (70.8% and 71.0%, initial-state and first-frame hashes identical in all 500 pairs), 0 / 500 on Object, 17 / 500 on Goal. `report_numbers.py` recomputes all three. Every number in this README is computed from files in this repository.
 
 ## Rerun the evaluation (GPU)
 

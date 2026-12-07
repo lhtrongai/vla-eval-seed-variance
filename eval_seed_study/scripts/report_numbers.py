@@ -34,12 +34,14 @@ CELLS = {
     "Spatial A (seed 1000)": "smolvla_spatial_seed1000",
     "Spatial B (seed 1001, logged rerun)": "smolvla_spatial_seed1001_free_logged",
     "Spatial B (seed 1001, first run)": "smolvla_spatial_seed1001_free",
+    "Spatial A (seed 1000, same-seed rerun)": "smolvla_spatial_seed1000_rerun",
     "Spatial C (noise 1001, furniture 1000)": "smolvla_spatial_seed1001_pinned",
     "Goal A (seed 1000)": "smolvla_goal_seed1000",
     "Goal A (seed 1000, same-seed rerun)": "smolvla_goal_seed1000_rerun",
     "Goal B (seed 1001)": "smolvla_goal_seed1001_free",
     "Goal C (noise 1001, furniture 1000)": "smolvla_goal_seed1001_pinned",
     "Object A (seed 1000)": "smolvla_object_seed1000",
+    "Object A (seed 1000, same-seed rerun)": "smolvla_object_seed1000_rerun",
     "Object B (seed 1001)": "smolvla_object_seed1001_free",
 }
 O = {name: outcomes(run) for name, run in CELLS.items()}
@@ -71,6 +73,8 @@ PAIRS = [
     ("Goal A vs B (both)", "Goal A (seed 1000)", "Goal B (seed 1001)"),
     ("Goal A vs C (noise only)", "Goal A (seed 1000)", "Goal C (noise 1001, furniture 1000)"),
     ("Goal C vs B (furniture only)", "Goal C (noise 1001, furniture 1000)", "Goal B (seed 1001)"),
+    ("Spatial A vs same-seed rerun (floor)", "Spatial A (seed 1000)", "Spatial A (seed 1000, same-seed rerun)"),
+    ("Object A vs same-seed rerun (floor)", "Object A (seed 1000)", "Object A (seed 1000, same-seed rerun)"),
     ("Goal A vs same-seed rerun (floor)", "Goal A (seed 1000)", "Goal A (seed 1000, same-seed rerun)"),
     ("Object A vs B (both)", "Object A (seed 1000)", "Object B (seed 1001)"),
     ("OpenVLA-7B env seed 0 vs 1 (furniture only)", "OpenVLA-7B Spatial, env seed 0 (states 0-19)", "OpenVLA-7B Spatial, env seed 1 (states 0-19)"),

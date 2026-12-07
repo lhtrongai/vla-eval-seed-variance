@@ -2,12 +2,14 @@
   Spatial A (seed 1000): 354/500 = 70.8% [66.7, 74.6]
   Spatial B (seed 1001, logged rerun): 349/500 = 69.8% [65.6, 73.7]
   Spatial B (seed 1001, first run): 348/500 = 69.6% [65.4, 73.5]
+  Spatial A (seed 1000, same-seed rerun): 355/500 = 71.0% [66.9, 74.8]
   Spatial C (noise 1001, furniture 1000): 360/500 = 72.0% [67.9, 75.8]
   Goal A (seed 1000): 375/500 = 75.0% [71.0, 78.6]
   Goal A (seed 1000, same-seed rerun): 374/500 = 74.8% [70.8, 78.4]
   Goal B (seed 1001): 368/500 = 73.6% [69.6, 77.3]
   Goal C (noise 1001, furniture 1000): 380/500 = 76.0% [72.1, 79.5]
   Object A (seed 1000): 390/500 = 78.0% [74.2, 81.4]
+  Object A (seed 1000, same-seed rerun): 390/500 = 78.0% [74.2, 81.4]
   Object B (seed 1001): 385/500 = 77.0% [73.1, 80.5]
   OpenVLA-7B Spatial, env seed 0 (states 0-19): 161/200 = 80.5% [74.5, 85.4]
   OpenVLA-7B Spatial, env seed 1 (states 0-19): 173/200 = 86.5% [81.1, 90.6]
@@ -22,6 +24,8 @@
   Goal A vs B (both): 115/500 = 23.0% [19.5, 26.9] (54 / 61), p = 0.576
   Goal A vs C (noise only): 103/500 = 20.6% [17.3, 24.4] (54 / 49), p = 0.694
   Goal C vs B (furniture only): 72/500 = 14.4% [11.6, 17.7] (30 / 42), p = 0.195
+  Spatial A vs same-seed rerun (floor): 15/500 = 3.0% [1.8, 4.9] (8 / 7), p = 1.000
+  Object A vs same-seed rerun (floor): 0/500 = 0.0% [0.0, 0.8] (0 / 0), p = 1.000
   Goal A vs same-seed rerun (floor): 17/500 = 3.4% [2.1, 5.4] (8 / 9), p = 1.000
   Object A vs B (both): 105/500 = 21.0% [17.7, 24.8] (50 / 55), p = 0.696
   OpenVLA-7B env seed 0 vs 1 (furniture only): 40/200 = 20.0% [15.0, 26.1] (26 / 14), p = 0.081
